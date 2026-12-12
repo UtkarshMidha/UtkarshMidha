@@ -22,74 +22,117 @@ Most of them start from one question: what should an agent never be allowed to d
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td colspan="2" valign="top">
 
-### [Sherlock](https://github.com/UtkarshMidha/sherlock)
-![Finalist](https://img.shields.io/badge/Finalist-Accel_AI_Innovate_Berlin-F59E0B?style=flat-square)
+<a href="https://github.com/UtkarshMidha/sherlock"><img src="assets/projects/sherlock.png" alt="Sherlock: 99.3% of a person's records found, with zero data leaks. Finalist, Accel AI Innovate Berlin 2026" width="100%"></a>
 
-Answers GDPR data-access requests across seven company systems, with a person approving identity and the final draft. On 654 test records: **99.3% recall, 100% precision, 0 third-party leaks**, against 76.5% recall and 113 leaks for a Presidio keyword baseline, at $0.004 per request.
+### [Sherlock](https://github.com/UtkarshMidha/sherlock) · GDPR data-access requests, answered by agents
 
-`Nemotron` `FastAPI` `pgvector` `Next.js` · [Live demo](https://sherlock-gdpr.vercel.app)
+Reads the request, searches seven company systems, tells look-alike people apart, redacts everyone else's data and drafts the response. A person approves the requester's identity before the search and the draft before it goes out. On 654 test records it found **99.3% of the relevant records with 100% precision and zero third-party leaks** at $0.004 per request; a Presidio keyword baseline found 76.5% and leaked 113 times. Open-weight Nemotron matched closed frontier models at up to 77× lower cost.
 
-</td>
-<td width="50%" valign="top">
-
-### [TruePay](https://github.com/UtkarshMidha/TruePay)
-![Honorable Mention](https://img.shields.io/badge/Honorable_Mention-DevFest_Münster-F59E0B?style=flat-square)
-
-Invoice agents that check vendor, purchase order and IBAN, and have no tool that can pay. Stopped a **€18,950 payment to a fake IBAN** in about ten seconds and held up against prompt injection hidden in invoice PDFs.
-
-`Google ADK` `MCP` `A2A` `Gemini`
+`Nemotron` `gpt-oss judge` `FastAPI` `Postgres + pgvector` `Next.js` · [Live demo](https://sherlock-gdpr.vercel.app) · [Pitch](https://sherlock-gdpr.vercel.app/pitch.html)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [PreventNet](https://github.com/UtkarshMidha/PreventNet)
-![2nd place](https://img.shields.io/badge/2nd_of_~20-Flower_Labs_Agent_Hackathon-F59E0B?style=flat-square)
+<a href="https://github.com/UtkarshMidha/TruePay"><img src="assets/projects/truepay.png" alt="TruePay: €18,950 fake-IBAN payment blocked. Honorable Mention, DevFest Münster 2026" width="100%"></a>
 
-Clinic, pharmacy and lab agents flag health risks without sharing patient records. A plain-code verifier checks every claim against a disclosure ledger, and **caught a compromised agent live on stage**.
+### [TruePay](https://github.com/UtkarshMidha/TruePay)
 
-`Flower` `federated learning` `Python`
+Invoice agents check vendor, purchase order and bank details and can ask the vendor's own agent over A2A. None of their six MCP tools can change an IBAN or send money; a person signs off on the phone, and anything uncertain fails closed. A quarantined reader model with no tools handles raw PDF text, so hidden prompt injection has nothing to call.
+
+`Google ADK` `MCP` `A2A` `Gemini` `Gemma`
 
 </td>
 <td width="50%" valign="top">
 
-### [PeCal Kompass](https://github.com/UtkarshMidha/pecal-kompass)
-![2nd place](https://img.shields.io/badge/2nd_place-Hack_the_Lab-F59E0B?style=flat-square)
+<a href="https://github.com/UtkarshMidha/PreventNet"><img src="assets/projects/preventnet.png" alt="PreventNet: 0 records shared between institutions. 2nd place, Flower Labs Agent Hackathon 2026" width="100%"></a>
 
-Turns **~500k rows** of a calibration lab's data into a daily call list: demand and churn predictions, each explained with SHAP, plus a one-click DIN 5008 quote.
+### [PreventNet](https://github.com/UtkarshMidha/PreventNet)
+
+Clinic, pharmacy and lab agents answer a coordinator with short categorical facts and may refuse. A verifier in plain code checks every claim against a disclosure ledger; on stage it caught a compromised pharmacy agent and escalated to a clinician. The three sites also train a diabetes-risk model with vertical federated learning (AUC ~0.79). Built solo.
+
+`Flower Agent` `federated learning` `Python`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://github.com/UtkarshMidha/pecal-kompass"><img src="assets/projects/pecal-kompass.png" alt="PeCal Kompass: 65,282 overdue instruments surfaced. 2nd place, Hack the Lab 2026" width="100%"></a>
+
+### [PeCal Kompass](https://github.com/UtkarshMidha/pecal-kompass)
+
+Ranks a calibration lab's customers by expected value into a daily call list, from about half a million data rows. Demand and churn models are explained with SHAP and checked against simple baselines; the LLM only writes text around numbers the models produced. One click drafts a DIN 5008 quote.
 
 `LightGBM` `SHAP` `Next.js` `TypeScript`
 
 </td>
+<td width="50%" valign="top">
+
+<a href="https://github.com/UtkarshMidha/PaperTrail"><img src="assets/projects/papertrail.png" alt="PaperTrail: ~1M ledger lines investigated. Big Berlin Hack 2026, Cortea track" width="100%"></a>
+
+### [PaperTrail](https://github.com/UtkarshMidha/PaperTrail)
+
+Every document request cost metered units and wrong accusations cost points, so the agent treats suspicious entries as leads, requests only the evidence that can prove a case, and separates people who committed fraud from people who only processed the entry. No names or columns are hard-coded.
+
+`Gemini` `ClickHouse` `Python` `React`
+
+</td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [PaperTrail](https://github.com/UtkarshMidha/PaperTrail)
-![Big Berlin Hack](https://img.shields.io/badge/Big_Berlin_Hack-Cortea_track-64748B?style=flat-square)
+<a href="https://github.com/UtkarshMidha/Tech-Europe-Hackathon"><img src="assets/projects/cortea-audit.png" alt="Cortea Audit Manager: 13 file formats read and traced back to the exact cell. Tech Europe Hackathon 2026" width="100%"></a>
 
-Finds who knowingly committed fraud in a **~1 million-line ledger** and backs each case with entries and documents, while spending as few metered requests as possible.
+### [Cortea Audit Manager](https://github.com/UtkarshMidha/Tech-Europe-Hackathon)
 
-`Gemini` `ClickHouse` `React`
+Reconciles ledgers, bank records, invoices and vendor masters from a messy dossier. Deterministic audit tests establish the facts; AI only maps unfamiliar tables and reads images, and its claims must pass an evidence check. Every finding links to its file, page, row or cell with a SHA-256 digest.
+
+`FastAPI` `React` `OpenAI` `Docker`
 
 </td>
 <td width="50%" valign="top">
 
-### [Cortea Audit Manager](https://github.com/UtkarshMidha/Tech-Europe-Hackathon)
-![Tech Europe](https://img.shields.io/badge/Tech_Europe-Cortea_challenge-64748B?style=flat-square)
+<a href="https://github.com/UtkarshMidha/KI-Energie-Hackathon-Project"><img src="assets/projects/ki-pv-assistent.png" alt="KI-PV-Assistent: 20 kWp solar system sized from a roof image. Finalist, KI-Hackathon Energie 2026" width="100%"></a>
 
-Audit investigations where every finding links to the exact file, page, row or cell it came from, and an auditor confirms or dismisses it.
+### [KI-PV-Assistent](https://github.com/UtkarshMidha/KI-Energie-Hackathon-Project)
 
-`FastAPI` `React` `OpenAI` `Docker`
+First assessment of solar, battery, wallbox and heat-pump projects. Rule matching in code picks the regulations that apply, and the LLM answers only from those, with citations. A vision model reads the roof from satellite images and a configurator compares panel layouts.
+
+`DeepSeek` `Qwen3-VL` `FastAPI` `Next.js`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://github.com/UtkarshMidha/syncy"><img src="assets/projects/syncy.png" alt="Syncy: 4 days from idea to a working MVP. Audience Award, BCBT Hackathon 2026" width="100%"></a>
+
+### [Syncy](https://github.com/UtkarshMidha/syncy)
+
+Scan a LinkedIn or Xing QR code after a conversation and record a voice note. An LLM pulls out the key points, matches the contact to projects in your Notion workspace with its reasoning, and drafts a follow-up for you to review.
+
+`LLM` `voice transcription` `Notion import`
+
+</td>
+<td width="50%" valign="top">
+
+<a href="https://github.com/UtkarshMidha/ai-content-automation"><img src="assets/projects/research-to-reel.png" alt="Research-to-Reel: 2 LangGraph graphs, one researches with Qdrant, one writes the script" width="100%"></a>
+
+### [Research-to-Reel](https://github.com/UtkarshMidha/ai-content-automation)
+
+Takes a topic from a Google Sheet queue, researches it on the web and writes a short-video script. One LangGraph graph does the research and stores sources in Qdrant with Gemini embeddings; a second writes the script from them.
+
+`LangGraph` `Qdrant` `Gemini embeddings` `SQLite`
 
 </td>
 </tr>
 </table>
 
-Also: [KI-PV-Assistent](https://github.com/UtkarshMidha/KI-Energie-Hackathon-Project) (finalist, KI-Hackathon Energie '26) · [Syncy](https://github.com/UtkarshMidha/syncy) (Audience Award, BCBT AI Entrepreneurship Hackathon) · research reproductions of [BISCUIT](https://github.com/UtkarshMidha/BISCUIT) (UAI 2023) and [Physics-integrated VAEs](https://github.com/UtkarshMidha/phys-vae) (NeurIPS 2021)
+Research reproductions from TU Braunschweig: [BISCUIT](https://github.com/UtkarshMidha/BISCUIT) (causal representation learning, UAI 2023) and [Physics-integrated VAEs](https://github.com/UtkarshMidha/phys-vae) (NeurIPS 2021).
 
 ## Stack
 
