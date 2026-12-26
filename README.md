@@ -4,17 +4,31 @@
 </picture>
 
 <p align="center">
+  <a href="https://utkarshmidha.vercel.app"><img alt="Website and CV of Utkarsh Midha, AI Engineer" src="https://img.shields.io/badge/Website-utkarshmidha.vercel.app-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="https://www.linkedin.com/in/utkarsh-midha/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-utkarsh--midha-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <a href="mailto:utkarshmidha23@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-utkarshmidha23%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white"></a>
   <img alt="Open to full-time AI Engineer roles in Germany and the EU" src="https://img.shields.io/badge/Open_to-AI_Engineer_roles_·_DE_%2F_EU-22C55E?style=for-the-badge">
 </p>
 
-I build LLM agents and RAG systems for Generative AI at Volkswagen and test every change with evaluations. On a multi-agent chatbot for internal manufacturing and production data, I raised answer accuracy from 52% to 79% with DSPy, prompt changes and better retrieval, cut response time from 3 min 20 s to 2 min, and built the LLM-as-a-judge suite, traced in Langfuse, that every release has to pass. That code is internal, so the work you can read here comes from hackathons and research.
+I build LLM agents and RAG systems for Generative AI at Volkswagen and test every change with evaluations. On a multi-agent chatbot for internal manufacturing and production data, I raised answer accuracy from 52% to 79% with DSPy, prompt changes and better retrieval, cut response time from 3 min 20 s to 2 min, and built the LLM-as-a-judge suite, traced in Langfuse, that every release has to pass. That code is internal, so the work you can read here comes from open source, hackathons and research.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
   <img alt="52% to 79% answer accuracy, 500+ users, 2,000+ LLM-as-a-judge test cases, 6 hackathon results in 2026" src="assets/metrics-light.svg" width="100%">
 </picture>
+
+## Open source
+
+I fix bugs in the open-source tools that AI systems are built on. Merged so far:
+
+| Project | What changed |
+|:--|:--|
+| **Mistral**<br>[![Pull request 615 in mistralai/mistral-common, merged](https://img.shields.io/github/pulls/detail/state/mistralai/mistral-common/615?style=flat-square&label=%23615)](https://github.com/mistralai/mistral-common/pull/615) | The v7 SentencePiece chat templates added a space to empty tool results, so the prompt no longer matched what the tokenizer produces. Now both agree. |
+| **Opik**<br>[![Pull request 10439 in comet-ml/opik, merged](https://img.shields.io/github/pulls/detail/state/comet-ml/opik/10439?style=flat-square&label=%2310439)](https://github.com/comet-ml/opik/pull/10439) | Every LangChain and LangGraph error was logged as a plain `Exception`. Traces now show the real type, so a `RateLimitError` can be told from a `ValueError`. |
+| **MTEB**<br>[![Pull request 6324 in embeddings-benchmark/mteb, merged](https://img.shields.io/github/pulls/detail/state/embeddings-benchmark/mteb/6324?style=flat-square&label=%236324)](https://github.com/embeddings-benchmark/mteb/pull/6324) | Added NVIDIA's `llama-nemotron-embed-1b-v2` to the embedding benchmark. My runs on three of the four datasets on its model card average 67.9% Recall@5; the card reports 68.6% for all four. |
+| **Haystack**<br>[![Pull request 4475 in deepset-ai/haystack-core-integrations, merged](https://img.shields.io/github/pulls/detail/state/deepset-ai/haystack-core-integrations/4475?style=flat-square&label=%234475)](https://github.com/deepset-ai/haystack-core-integrations/pull/4475) | By default, writing to the FAISS store silently replaced documents that were already there. Now a duplicate raises an error, as in the other stores. |
+
+More fixes are in review at vLLM, Qdrant, Sentence Transformers, LightRAG and others: [all my pull requests and what each one changes](https://utkarshmidha.vercel.app/open-source/).
 
 ## Projects
 
